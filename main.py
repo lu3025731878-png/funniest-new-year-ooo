@@ -1,4 +1,6 @@
-"""Print a one-sentence New Year's Day out-of-office reply."""
+"""Write a one-sentence New Year's Day out-of-office reply."""
+
+from pathlib import Path
 
 
 def main() -> None:
@@ -7,6 +9,9 @@ def main() -> None:
         "resolution to check email less by sending you this auto-reply, "
         "and I'll respond properly tomorrow."
     )
+    output = Path("/output/entry.txt")
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(reply + "\n", encoding="utf-8")
     print(reply)
 
 
